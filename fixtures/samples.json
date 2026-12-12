@@ -1,0 +1,472 @@
+{
+ "note": "Sample data for offline demo and tests. Prices, pools and wallets are illustrative, not live mainnet data. MOONPUP, MICRO, RUGTAX and DEEPX are fictional tokens.",
+ "solMarketChart": {
+  "prices": [
+   [
+    1796428800000,
+    151.2
+   ],
+   [
+    1796515200000,
+    148.9
+   ],
+   [
+    1796601600000,
+    153.4
+   ],
+   [
+    1796688000000,
+    147.0
+   ],
+   [
+    1796774400000,
+    144.6
+   ],
+   [
+    1796860800000,
+    146.8
+   ],
+   [
+    1796947200000,
+    143.1
+   ],
+   [
+    1797033600000,
+    140.0
+   ]
+  ]
+ },
+ "profiles": {
+  "balanced": {
+   "label": "Balanced DeFi Trader",
+   "description": "Core SOL, liquid DeFi tokens and a stablecoin buffer, with one small micro-cap.",
+   "positions": [
+    {
+     "mint": "native",
+     "symbol": "SOL",
+     "amount": 60,
+     "isNative": true,
+     "priceUsd": 140,
+     "change24h": -3.2,
+     "reserveUsd": null,
+     "volume24hUsd": null
+    },
+    {
+     "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+     "symbol": "USDC",
+     "amount": 4500,
+     "isNative": false,
+     "priceUsd": 1.0,
+     "change24h": 0.01,
+     "reserveUsd": 250000000,
+     "volume24hUsd": 95000000
+    },
+    {
+     "mint": "JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN",
+     "symbol": "JUP",
+     "amount": 7000,
+     "isNative": false,
+     "priceUsd": 0.5,
+     "change24h": -6.5,
+     "reserveUsd": 12000000,
+     "volume24hUsd": 4000000
+    },
+    {
+     "mint": "jtojtomepa8beP8AuQc6eXt5FriJwfFMwQx2v2f9mCL",
+     "symbol": "JTO",
+     "amount": 1200,
+     "isNative": false,
+     "priceUsd": 2.1,
+     "change24h": -4.1,
+     "reserveUsd": 6000000,
+     "volume24hUsd": 1500000
+    },
+    {
+     "mint": "HZ1JovNiVvGrGNiiYvEozEVgZ58xaU3RKwX8eACQBCt3",
+     "symbol": "PYTH",
+     "amount": 6000,
+     "isNative": false,
+     "priceUsd": 0.32,
+     "change24h": -5.0,
+     "reserveUsd": 3500000,
+     "volume24hUsd": 800000
+    },
+    {
+     "mint": "mSoLzYCxHdYgdzU16g5QSh3i5K3z3KZK7ytfqcJm7So",
+     "symbol": "mSOL",
+     "amount": 15,
+     "isNative": false,
+     "priceUsd": 168.0,
+     "change24h": -3.0,
+     "reserveUsd": 25000000,
+     "volume24hUsd": 3000000
+    },
+    {
+     "mint": "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263",
+     "symbol": "BONK",
+     "amount": 60000000,
+     "isNative": false,
+     "priceUsd": 1.8e-05,
+     "change24h": -9.4,
+     "reserveUsd": 9000000,
+     "volume24hUsd": 6000000
+    },
+    {
+     "mint": "6CgPkfsXmPKyKsqeGXWLb2LprjSBivfZkkwX553q6YRh",
+     "symbol": "MICRO",
+     "amount": 40000,
+     "isNative": false,
+     "priceUsd": 0.012,
+     "change24h": -12.0,
+     "reserveUsd": 65000,
+     "volume24hUsd": 900
+    }
+   ]
+  },
+  "degen": {
+   "label": "Over-Concentrated Memecoin Degen",
+   "description": "Most of the value sits in thin memecoin pools and a Token-2022 tax token.",
+   "positions": [
+    {
+     "mint": "native",
+     "symbol": "SOL",
+     "amount": 8,
+     "isNative": true,
+     "priceUsd": 140,
+     "change24h": -3.2,
+     "reserveUsd": null,
+     "volume24hUsd": null
+    },
+    {
+     "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+     "symbol": "USDC",
+     "amount": 150,
+     "isNative": false,
+     "priceUsd": 1.0,
+     "change24h": 0.01,
+     "reserveUsd": 250000000,
+     "volume24hUsd": 95000000
+    },
+    {
+     "mint": "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263",
+     "symbol": "BONK",
+     "amount": 450000000,
+     "isNative": false,
+     "priceUsd": 1.8e-05,
+     "change24h": -9.4,
+     "reserveUsd": 9000000,
+     "volume24hUsd": 6000000
+    },
+    {
+     "mint": "Bf2CMLXakawyyAFhLF7aQpkoWkSBpMiewvEGaJU73s8d",
+     "symbol": "MOONPUP",
+     "amount": 15000000,
+     "isNative": false,
+     "priceUsd": 0.0004,
+     "change24h": 41.0,
+     "reserveUsd": 18000,
+     "volume24hUsd": 140000
+    },
+    {
+     "mint": "2K3U1ejcViCsNmsbnNYmskPxqJoPXx2Cf8KLpRJEe37Z",
+     "symbol": "RUGTAX",
+     "amount": 60000,
+     "isNative": false,
+     "priceUsd": 0.03,
+     "change24h": 22.0,
+     "reserveUsd": 38000,
+     "volume24hUsd": 410000
+    },
+    {
+     "mint": "6CgPkfsXmPKyKsqeGXWLb2LprjSBivfZkkwX553q6YRh",
+     "symbol": "MICRO",
+     "amount": 50000,
+     "isNative": false,
+     "priceUsd": 0.012,
+     "change24h": -12.0,
+     "reserveUsd": 65000,
+     "volume24hUsd": 900
+    }
+   ]
+  },
+  "dao": {
+   "label": "DAO Treasury",
+   "description": "Large stablecoin reserve and SOL, with governance token holdings that are hard to exit in one trade.",
+   "positions": [
+    {
+     "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+     "symbol": "USDC",
+     "amount": 900000,
+     "isNative": false,
+     "priceUsd": 1.0,
+     "change24h": 0.01,
+     "reserveUsd": 250000000,
+     "volume24hUsd": 95000000
+    },
+    {
+     "mint": "Es9vMFrzaCERmJfrF4H2FYD4KCoNkY11McCe8BenwNYB",
+     "symbol": "USDT",
+     "amount": 250000,
+     "isNative": false,
+     "priceUsd": 1.0,
+     "change24h": -0.02,
+     "reserveUsd": 80000000,
+     "volume24hUsd": 30000000
+    },
+    {
+     "mint": "native",
+     "symbol": "SOL",
+     "amount": 4500,
+     "isNative": true,
+     "priceUsd": 140,
+     "change24h": -3.2,
+     "reserveUsd": null,
+     "volume24hUsd": null
+    },
+    {
+     "mint": "mSoLzYCxHdYgdzU16g5QSh3i5K3z3KZK7ytfqcJm7So",
+     "symbol": "mSOL",
+     "amount": 1500,
+     "isNative": false,
+     "priceUsd": 168.0,
+     "change24h": -3.0,
+     "reserveUsd": 25000000,
+     "volume24hUsd": 3000000
+    },
+    {
+     "mint": "jtojtomepa8beP8AuQc6eXt5FriJwfFMwQx2v2f9mCL",
+     "symbol": "JTO",
+     "amount": 120000,
+     "isNative": false,
+     "priceUsd": 2.1,
+     "change24h": -4.1,
+     "reserveUsd": 6000000,
+     "volume24hUsd": 1500000
+    },
+    {
+     "mint": "HZ1JovNiVvGrGNiiYvEozEVgZ58xaU3RKwX8eACQBCt3",
+     "symbol": "PYTH",
+     "amount": 400000,
+     "isNative": false,
+     "priceUsd": 0.32,
+     "change24h": -5.0,
+     "reserveUsd": 3500000,
+     "volume24hUsd": 800000
+    },
+    {
+     "mint": "JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN",
+     "symbol": "JUP",
+     "amount": 300000,
+     "isNative": false,
+     "priceUsd": 0.5,
+     "change24h": -6.5,
+     "reserveUsd": 12000000,
+     "volume24hUsd": 4000000
+    }
+   ]
+  }
+ },
+ "tokens": {
+  "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v": {
+   "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+   "priceUsd": 1.0,
+   "change24h": 0.01,
+   "reserveUsd": 250000000,
+   "volume24hUsd": 95000000,
+   "symbol": "USDC"
+  },
+  "Es9vMFrzaCERmJfrF4H2FYD4KCoNkY11McCe8BenwNYB": {
+   "mint": "Es9vMFrzaCERmJfrF4H2FYD4KCoNkY11McCe8BenwNYB",
+   "priceUsd": 1.0,
+   "change24h": -0.02,
+   "reserveUsd": 80000000,
+   "volume24hUsd": 30000000,
+   "symbol": "USDT"
+  },
+  "JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN": {
+   "mint": "JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN",
+   "priceUsd": 0.5,
+   "change24h": -6.5,
+   "reserveUsd": 12000000,
+   "volume24hUsd": 4000000,
+   "symbol": "JUP"
+  },
+  "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263": {
+   "mint": "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263",
+   "priceUsd": 1.8e-05,
+   "change24h": -9.4,
+   "reserveUsd": 9000000,
+   "volume24hUsd": 6000000,
+   "symbol": "BONK"
+  },
+  "jtojtomepa8beP8AuQc6eXt5FriJwfFMwQx2v2f9mCL": {
+   "mint": "jtojtomepa8beP8AuQc6eXt5FriJwfFMwQx2v2f9mCL",
+   "priceUsd": 2.1,
+   "change24h": -4.1,
+   "reserveUsd": 6000000,
+   "volume24hUsd": 1500000,
+   "symbol": "JTO"
+  },
+  "HZ1JovNiVvGrGNiiYvEozEVgZ58xaU3RKwX8eACQBCt3": {
+   "mint": "HZ1JovNiVvGrGNiiYvEozEVgZ58xaU3RKwX8eACQBCt3",
+   "priceUsd": 0.32,
+   "change24h": -5.0,
+   "reserveUsd": 3500000,
+   "volume24hUsd": 800000,
+   "symbol": "PYTH"
+  },
+  "mSoLzYCxHdYgdzU16g5QSh3i5K3z3KZK7ytfqcJm7So": {
+   "mint": "mSoLzYCxHdYgdzU16g5QSh3i5K3z3KZK7ytfqcJm7So",
+   "priceUsd": 168.0,
+   "change24h": -3.0,
+   "reserveUsd": 25000000,
+   "volume24hUsd": 3000000,
+   "symbol": "mSOL"
+  },
+  "Bf2CMLXakawyyAFhLF7aQpkoWkSBpMiewvEGaJU73s8d": {
+   "mint": "Bf2CMLXakawyyAFhLF7aQpkoWkSBpMiewvEGaJU73s8d",
+   "priceUsd": 0.0004,
+   "change24h": 41.0,
+   "reserveUsd": 18000,
+   "volume24hUsd": 140000,
+   "symbol": "MOONPUP",
+   "account": {
+    "lamports": 4000000,
+    "owner": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+    "executable": false,
+    "rentEpoch": 18446744073709551615,
+    "data": {
+     "program": "spl-token",
+     "parsed": {
+      "type": "mint",
+      "info": {
+       "decimals": 6,
+       "freezeAuthority": null,
+       "mintAuthority": "Hxz7cc9retM7PMHKdHp4nC7DUfYcqaxmxSm5GksX9vn9",
+       "isInitialized": true,
+       "supply": "420690000000000000"
+      }
+     },
+     "space": 82
+    }
+   }
+  },
+  "6CgPkfsXmPKyKsqeGXWLb2LprjSBivfZkkwX553q6YRh": {
+   "mint": "6CgPkfsXmPKyKsqeGXWLb2LprjSBivfZkkwX553q6YRh",
+   "priceUsd": 0.012,
+   "change24h": -12.0,
+   "reserveUsd": 65000,
+   "volume24hUsd": 900,
+   "symbol": "MICRO",
+   "account": {
+    "lamports": 4000000,
+    "owner": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+    "executable": false,
+    "rentEpoch": 18446744073709551615,
+    "data": {
+     "program": "spl-token",
+     "parsed": {
+      "type": "mint",
+      "info": {
+       "decimals": 9,
+       "freezeAuthority": "J16zqmjEnqaQ3PWmBYY2JhumRJ4jja67pNsUZE6eNdU7",
+       "mintAuthority": null,
+       "isInitialized": true,
+       "supply": "50000000000000000"
+      }
+     },
+     "space": 82
+    }
+   }
+  },
+  "2K3U1ejcViCsNmsbnNYmskPxqJoPXx2Cf8KLpRJEe37Z": {
+   "mint": "2K3U1ejcViCsNmsbnNYmskPxqJoPXx2Cf8KLpRJEe37Z",
+   "priceUsd": 0.03,
+   "change24h": 22.0,
+   "reserveUsd": 38000,
+   "volume24hUsd": 410000,
+   "symbol": "RUGTAX",
+   "account": {
+    "lamports": 4000000,
+    "owner": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
+    "executable": false,
+    "rentEpoch": 18446744073709551615,
+    "data": {
+     "program": "spl-token-2022",
+     "parsed": {
+      "type": "mint",
+      "info": {
+       "decimals": 6,
+       "freezeAuthority": "APhmsdwknDR213ieg6MkG7HbaUeHvpscWapDw6in5BeC",
+       "mintAuthority": "APhmsdwknDR213ieg6MkG7HbaUeHvpscWapDw6in5BeC",
+       "isInitialized": true,
+       "supply": "1000000000000000",
+       "extensions": [
+        {
+         "extension": "transferFeeConfig",
+         "state": {
+          "transferFeeConfigAuthority": "2t8uZLekNjefZMvRrqo1bDd5VftZr9iBZKZYHjRP5QtX",
+          "withdrawWithheldAuthority": "2t8uZLekNjefZMvRrqo1bDd5VftZr9iBZKZYHjRP5QtX",
+          "withheldAmount": 52000000000,
+          "olderTransferFee": {
+           "epoch": 700,
+           "maximumFee": 18446744073709551615,
+           "transferFeeBasisPoints": 800
+          },
+          "newerTransferFee": {
+           "epoch": 702,
+           "maximumFee": 18446744073709551615,
+           "transferFeeBasisPoints": 800
+          }
+         }
+        },
+        {
+         "extension": "permanentDelegate",
+         "state": {
+          "delegate": "42fJKXLUSKYrWcdB4Y1wPnsngB4EFiTE8dwctjrw1AA5"
+         }
+        },
+        {
+         "extension": "metadataPointer",
+         "state": {
+          "authority": "APhmsdwknDR213ieg6MkG7HbaUeHvpscWapDw6in5BeC",
+          "metadataAddress": "2K3U1ejcViCsNmsbnNYmskPxqJoPXx2Cf8KLpRJEe37Z"
+         }
+        }
+       ]
+      }
+     },
+     "space": 482
+    }
+   }
+  },
+  "5nMhifm3Gf8UATjw1g5EoLjPwTM1gDt34oradEV2ffYb": {
+   "mint": "5nMhifm3Gf8UATjw1g5EoLjPwTM1gDt34oradEV2ffYb",
+   "priceUsd": 1.85,
+   "change24h": 1.2,
+   "reserveUsd": 48000000,
+   "volume24hUsd": 9000000,
+   "symbol": "DEEPX",
+   "account": {
+    "lamports": 4000000,
+    "owner": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+    "executable": false,
+    "rentEpoch": 18446744073709551615,
+    "data": {
+     "program": "spl-token",
+     "parsed": {
+      "type": "mint",
+      "info": {
+       "decimals": 6,
+       "freezeAuthority": null,
+       "mintAuthority": null,
+       "isInitialized": true,
+       "supply": "999999999000000"
+      }
+     },
+     "space": 82
+    }
+   }
+  }
+ }
+}

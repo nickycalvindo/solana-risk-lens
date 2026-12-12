@@ -1,0 +1,14 @@
+{
+  "name": "solana-risk-lens",
+  "version": "2.0.0",
+  "description": "Read-only Solana portfolio risk terminal: exit slippage estimates, Token-2022 mint inspection, risk policy guardrails and rebalance planning. Data provided by CoinGecko.",
+  "main": "server.js",
+  "private": true,
+  "license": "MIT",
+  "engines": { "node": ">=18" },
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test",
+    "demo:record": "node scripts/record-demo.js"
+  }
+}

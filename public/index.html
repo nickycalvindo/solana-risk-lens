@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Solana Risk Lens | Portfolio Risk Terminal</title>
+  <meta name="description" content="Read-only Solana portfolio risk terminal with exit slippage estimates, Token-2022 mint inspection, risk policy guardrails and rebalance planning. Data provided by CoinGecko.">
+  <link rel="stylesheet" href="/style.css">
+  <script>
+    (function () {
+      try { var t = localStorage.getItem('srl-theme'); if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t); } catch (e) {}
+    }());
+  </script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap">
+      <div class="brand">
+        <h1>Solana Risk Lens</h1>
+        <span class="tag">Portfolio risk terminal, read only</span>
+      </div>
+      <div class="top-actions">
+        <a href="https://www.coingecko.com" target="_blank" rel="noopener">Data provided by CoinGecko</a>
+        <button id="themeToggle" class="sm ghost" type="button" aria-pressed="false">Light Report</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="card controls" aria-labelledby="ctlTitle">
+      <h2 id="ctlTitle">Wallet</h2>
+      <form id="walletForm" autocomplete="off">
+        <label for="address">Solana wallet address (public key only; nothing is signed or sent)</label>
+        <div class="addr-row">
+          <input id="address" type="text" inputmode="text" spellcheck="false" placeholder="Paste a Solana wallet address">
+          <button id="analyzeBtn" class="primary" type="submit">Analyze</button>
+        </div>
+      </form>
+      <div class="samples" id="sampleRow">
+        <span class="label">Load Demo Whales / Sample Wallets:</span>
+        <button type="button" class="sm" data-sample="balanced">Balanced DeFi Trader</button>
+        <button type="button" class="sm" data-sample="degen">Over-Concentrated Memecoin Degen</button>
+        <button type="button" class="sm" data-sample="dao">DAO Treasury</button>
+        <button type="button" class="sm ghost" id="openInspector">Open Pre-Trade Inspector only</button>
+      </div>
+      <div id="status" class="status" role="status" aria-live="polite"></div>
+    </section>
+
+    <section id="results" hidden>
+      <div class="results-head">
+        <div>
+          <h2 id="resTitle">Portfolio</h2>
+          <div class="meta" id="resMeta"></div>
+        </div>
+        <div class="meta">
+          <a href="https://www.coingecko.com" target="_blank" rel="noopener">Data provided by CoinGecko</a>
+          <button id="exportCsv" class="sm" type="button">Export CSV</button>
+          <button id="exportJson" class="sm" type="button">Export JSON</button>
+        </div>
+      </div>
+      <div id="resNote" class="notice" hidden></div>
+      <div id="emptyState" class="card empty" hidden>
+        <h3>No priced holdings to analyse</h3>
+        <p class="muted" id="emptyText">This wallet is valid but holds no SOL and no SPL tokens with a CoinGecko USD price.</p>
+        <p class="muted small">Try one of the sample wallets above, or check that the address is the wallet owner and not a token account.</p>
+      </div>
+
+      <div class="tabs" id="tabBar" role="tablist" aria-label="Analysis views">
+        <button role="tab" id="tab-overview" aria-controls="panel-overview" aria-selected="true">Overview &amp; Risk Guardrails</button>
+        <button role="tab" id="tab-positions" aria-controls="panel-positions" aria-selected="false" tabindex="-1">Positions &amp; Slippage Haircut</button>
+        <button role="tab" id="tab-inspector" aria-controls="panel-inspector" aria-selected="false" tabindex="-1">Pre-Trade Mint &amp; Pool Inspector</button>
+        <button role="tab" id="tab-stress" aria-controls="panel-stress" aria-selected="false" tabindex="-1">Stress Test &amp; Rebalance Plan</button>
+      </div>
+
+      <!-- Overview -->
+      <section role="tabpanel" id="panel-overview" aria-labelledby="tab-overview">
+        <div class="grid">
+          <div class="card span-4">
+            <div class="kpi-label">Paper value vs realizable exit value <span class="est">Estimate</span></div>
+            <div class="kpi-pair">
+              <div><div class="kpi-sub">Paper (mark to market)</div><div class="kpi-value" id="kPaper">-</div></div>
+              <div><div class="kpi-sub">Realizable (single exit)</div><div class="kpi-value" id="kReal">-</div></div>
+            </div>
+            <div class="kpi-sub" id="kHaircut"></div>
+            <div class="kpi-sub" id="kTwap"></div>
+          </div>
+          <div class="card span-3">
+            <div class="kpi-label">Risk score</div>
+            <div class="meter">
+              <svg viewBox="0 0 120 72" aria-hidden="true">
+                <path class="track" d="M10 62 A50 50 0 0 1 110 62" fill="none" stroke-width="10" stroke-linecap="round"/>
+                <path id="meterFill" class="fill low" d="M10 62 A50 50 0 0 1 110 62" fill="none" stroke-width="10" stroke-linecap="round" pathLength="100" stroke-dasharray="0 100"/>
+              </svg>
+              <div><div class="kpi-value" id="kScore">-</div><div id="kLabel"></div></div>
+            </div>
+            <div class="kpi-sub" id="kScoreSub"></div>
+          </div>
+          <div class="card span-2" id="betaCard">
+            <div class="kpi-label">SOL-beta <span class="est">Estimate</span></div>
+            <div class="kpi-value" id="kBeta">-</div>
+            <div class="kpi-sub" id="kBetaSub"></div>
+          </div>
+          <div class="card span-3">
+            <div class="kpi-label">Stablecoin buffer</div>
+            <div class="kpi-value" id="kStable">-</div>
+            <div class="kpi-sub" id="kStableSub"></div>
+          </div>
+
+          <div class="card span-7">
+            <div class="card-head">
+              <h3>Treasury &amp; Trader Risk Policy</h3>
+              <button id="policyReset" class="sm ghost" type="button">Reset defaults</button>
+            </div>
+            <div class="policy-inputs">
+              <div><label for="pMaxW">Max single asset weight (%)</label><input id="pMaxW" type="number" min="1" max="100" step="1"></div>
+              <div><label for="pMinS">Min stablecoin buffer (%)</label><input id="pMinS" type="number" min="0" max="99" step="1"></div>
+              <div><label for="pMinR">Min pool reserve (USD)</label><input id="pMinR" type="number" min="0" step="10000"></div>
+              <div><label for="pMaxH">Max liquidation haircut (%)</label><input id="pMaxH" type="number" min="0.01" max="99" step="0.5"></div>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Rule</th><th class="num">Limit</th><th class="num">Actual</th><th>Status</th><th>Positions</th></tr></thead>
+                <tbody id="rulesBody"></tbody>
+              </table>
+            </div>
+            <p class="small muted">Rules are recalculated in the browser with the same code as the server when you edit a limit. Haircut figures are model estimates.</p>
+          </div>
+
+          <div class="card span-5">
+            <h3>SOL 7-day trend</h3>
+            <svg class="spark" id="spark" viewBox="0 0 300 90" preserveAspectRatio="none" role="img" aria-label="SOL daily close over 7 days"></svg>
+            <div class="stat-grid" id="solStats"></div>
+            <p class="small muted" id="solSource"></p>
+          </div>
+
+          <div class="card span-12">
+            <h3>Asset tiers and assumed SOL-beta</h3>
+            <div id="tiers"></div>
+            <p class="small muted">Portfolio SOL-beta multiplier = sum of (weight x assumed tier beta). Tier betas are fixed assumptions (Core SOL 1.0, Stablecoins 0, Liquid DeFi 1.3, Long-Tail 2.0), not regressions. Treat the multiplier as a rough guide.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Positions -->
+      <section role="tabpanel" id="panel-positions" aria-labelledby="tab-positions" hidden>
+        <div class="card">
+          <div class="card-head">
+            <h3>Positions, paper vs realizable <span class="est">Estimate</span></h3>
+            <span class="small muted">Click Inspect to open a token in the Pre-Trade Inspector.</span>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Token</th><th>Tier</th><th class="num">Amount</th><th class="num">Price</th><th class="num">Paper value</th><th class="num">Weight</th>
+                  <th class="num">24h</th><th class="num">Pool reserve</th><th class="num">Haircut</th><th class="num">Realizable</th><th class="num">TWAP slices</th><th>Flags</th><th></th>
+                </tr>
+              </thead>
+              <tbody id="posBody"></tbody>
+            </table>
+          </div>
+          <ul class="assumptions">
+            <li>Haircut and Realizable use a constant-product (x*y=k) model: the CoinGecko total pool reserve is treated as one 50/50 pool, so token-side depth is reserve / 2. Haircut = v / (depth + v). Fees, concentrated liquidity and routing across venues are ignored.</li>
+            <li>TWAP slices: number of equal sells that each move the price less than 1%, assuming arbitrage refills the pool between slices.</li>
+            <li>Native SOL is assumed to have deep liquidity (haircut 0). Tokens without reserve data are counted at paper value and flagged.</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- Inspector -->
+      <section role="tabpanel" id="panel-inspector" aria-labelledby="tab-inspector" hidden>
+        <div class="grid">
+          <div class="card span-12">
+            <div class="card-head">
+              <h3>Pre-Trade Mint &amp; Pool Inspector</h3>
+              <a class="small" href="https://www.coingecko.com" target="_blank" rel="noopener">Data provided by CoinGecko</a>
+            </div>
+            <form id="mintForm" autocomplete="off">
+              <label for="mint">Token mint address</label>
+              <div class="addr-row">
+                <input id="mint" type="text" spellcheck="false" placeholder="Paste a Solana token mint address">
+                <button class="primary" type="submit" id="checkBtn">Run pre-trade check</button>
+              </div>
+            </form>
+            <div class="samples" id="sampleMints"><span class="label">Sample mints:</span></div>
+            <div id="mintStatus" class="status" role="status" aria-live="polite"></div>
+          </div>
+        </div>
+        <div id="inspectOut" hidden>
+          <div class="grid" style="margin-top:16px">
+            <div class="card span-4">
+              <h3>Pre-Trade Safety Verdict</h3>
+              <div><span id="vBadge" class="badge verdict">-</span></div>
+              <p class="kpi-sub" id="vSub"></p>
+              <dl class="kv" id="vMarket"></dl>
+            </div>
+            <div class="card span-4">
+              <h3>Mint account (on-chain)</h3>
+              <dl class="kv" id="vChain"></dl>
+            </div>
+            <div class="card span-4">
+              <h3>Exit estimate by trade size <span class="est">Estimate</span></h3>
+              <div class="table-wrap">
+                <table>
+                  <thead><tr><th class="num">Trade</th><th class="num">Haircut</th><th class="num">Realizable</th><th class="num">TWAP slices</th></tr></thead>
+                  <tbody id="vSizes"></tbody>
+                </table>
+              </div>
+              <p class="small muted" id="vSizesNote"></p>
+            </div>
+            <div class="card span-7">
+              <h3>Findings</h3>
+              <ul class="findings" id="vFindings"></ul>
+            </div>
+            <div class="card span-5">
+              <h3>Position sizing</h3>
+              <div class="policy-inputs" style="grid-template-columns: repeat(3, minmax(0, 1fr));">
+                <div><label for="szPort">Portfolio (USD)</label><input id="szPort" type="number" min="1" step="100"></div>
+                <div><label for="szRisk">Risk per trade (%)</label><input id="szRisk" type="number" min="0.1" step="0.1" value="1"></div>
+                <div><label for="szStop">Stop distance (%)</label><input id="szStop" type="number" min="0.1" step="0.5" value="10"></div>
+              </div>
+              <dl class="kv" id="szOut"></dl>
+              <p class="small muted">Size = portfolio x risk / stop, capped at 2% of the pool reserve when the reserve is known.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Stress -->
+      <section role="tabpanel" id="panel-stress" aria-labelledby="tab-stress" hidden>
+        <div class="grid">
+          <div class="card span-5">
+            <h3>Stress scenarios</h3>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Scenario</th><th class="num">P/L (USD)</th><th class="num">P/L (%)</th></tr></thead>
+                <tbody id="scenBody"></tbody>
+              </table>
+            </div>
+            <p class="small muted">Beta scenarios multiply the SOL move by the portfolio SOL-beta and are estimates.</p>
+          </div>
+          <div class="card span-7">
+            <div class="card-head">
+              <h3>Actionable Rebalance Plan</h3>
+              <span class="small muted" id="planSummary"></span>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Token</th><th>Action</th><th class="num">Sell (USD)</th><th class="num">Sell (units)</th><th class="num">Target weight</th><th class="num">TWAP slices</th><th class="num">Est. haircut</th><th>Reason</th></tr></thead>
+                <tbody id="planBody"></tbody>
+              </table>
+            </div>
+            <h3 style="margin-top:16px">Policy after the plan</h3>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Rule</th><th class="num">Limit</th><th class="num">After</th><th>Status</th></tr></thead>
+                <tbody id="afterBody"></tbody>
+              </table>
+            </div>
+            <ul class="assumptions">
+              <li>Proceeds move to USDC or another stablecoin. Rotating into SOL instead keeps the beta higher; the plan is valued at paper prices before the estimated haircut.</li>
+              <li>Order: cap single weights, exit tokens below the reserve floor, shrink positions above the haircut cap, then sell pro rata until the stablecoin buffer is met.</li>
+              <li>This is a planning aid, not financial advice. Nothing is traded or signed by this app.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <span><a href="https://www.coingecko.com" target="_blank" rel="noopener">Data provided by CoinGecko</a>. On-chain data from the Solana JSON-RPC.</span>
+      <span>Read only: no wallet connection, no signing, no transactions. Model outputs are estimates.</span>
+    </div>
+  </footer>
+
+  <script src="/shared/risk.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>
