@@ -187,4 +187,16 @@ if (require.main === module) {
   createServer().listen(port, () => console.log(`Solana Risk Lens ${VERSION} running at http://localhost:${port}`));
 }
 
-module.exports = { createServer, ATTRIBUTION, FALLBACK_NOTE };
+let defaultServer;
+function handler(req, res) {
+  if (!defaultServer) defaultServer = createServer();
+  return new Promise((resolve) => {
+    res.once('finish', resolve);
+    res.once('close', resolve);
+    defaultServer.emit('request', req, res);
+  });
+}
+handler.createServer = createServer;
+handler.ATTRIBUTION = ATTRIBUTION;
+handler.FALLBACK_NOTE = FALLBACK_NOTE;
+module.exports = handler;
