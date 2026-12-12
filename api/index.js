@@ -1,4 +1,4 @@
-﻿'use strict';
+'use strict';
 
 const { createServer } = require('../server');
 
