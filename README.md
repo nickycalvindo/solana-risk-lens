@@ -3,7 +3,8 @@
 Read-only portfolio risk terminal for Solana wallets, with pre-trade checks before you buy a token.
 [Data provided by CoinGecko](https://www.coingecko.com).
 
-Live demo: `https://YOUR-SERVICE.onrender.com` (replace after deploying to Render)
+- **Live demo:** [https://solana-risk-lens.vercel.app](https://solana-risk-lens.vercel.app)
+- **Demo video:** [https://youtu.be/6TNaoQ8WDkk](https://youtu.be/6TNaoQ8WDkk)
 
 Solana Risk Lens answers four questions that a mark-to-market balance hides:
 
@@ -50,7 +51,7 @@ CSV and JSON exports carry the CoinGecko attribution line.
 ## Architecture
 
 ```
-server.js            HTTP server (node:http), routes, caching, sample mode
+server.js            HTTP server (node:http), routes, caching, sample mode, Vercel Node handler
 lib/risk.js          Analytics, shared by server and browser (UMD, served at /shared/risk.js)
 lib/inspector.js     Mint account parser and Pre-Trade Safety Verdict
 lib/sources.js       CoinGecko and Solana JSON-RPC clients, fallback logic
@@ -79,9 +80,9 @@ All model outputs below are **estimates**. They are labelled as such in the UI a
 score = 100 x (0.35 x HHI + 0.30 x (1 - stableShare) + 0.25 x illiquidShare + 0.10 x min(1, |weighted 24h change| / 20))
 ```
 
-* HHI: Herfindahl index of priced position weights (1 means one position).
-* illiquidShare: weight of positions with pool reserve below $100,000 or a position above 2% of its pool reserve.
-* Labels: Low below 30, Moderate below 60, High from 60.
+- HHI: Herfindahl index of priced position weights (1 means one position).
+- illiquidShare: weight of positions with pool reserve below $100,000 or a position above 2% of its pool reserve.
+- Labels: Low below 30, Moderate below 60, High from 60.
 
 ### Exit slippage and Liquidation Haircut (constant-product model)
 
@@ -110,10 +111,10 @@ This assumes arbitrage refills the pool between slices. It shows how to split an
 
 From the daily closes `p0..pn` returned by `market_chart` (7 days, interval daily):
 
-* 7d change = `pn / p0 - 1`
-* daily log returns `r = ln(p_i / p_(i-1))`, realized daily volatility = sample standard deviation of `r`
-* annualized volatility = daily volatility x sqrt(365)
-* max drawdown and worst day from the same series
+- 7d change = `pn / p0 - 1`
+- daily log returns `r = ln(p_i / p_(i-1))`, realized daily volatility = sample standard deviation of `r`
+- annualized volatility = daily volatility x sqrt(365)
+- max drawdown and worst day from the same series
 
 Seven or eight points give a rough volatility estimate only. When the chart is unavailable or rate limited (HTTP 429), the panel falls back to the 24h change.
 
@@ -199,15 +200,22 @@ Addresses are validated by decoding base58 and requiring exactly 32 bytes.
 
 A valid wallet with no priced holdings returns `empty: true` with an explanatory note, and the UI shows an informational panel instead of an empty table.
 
-## Deploy to Render (free)
+## Deployment
 
-1. Push this folder to a GitHub repository. `.env` is in `.gitignore`.
-2. In Render choose New, then Blueprint, and select the repository. `render.yaml` defines the service; the build step runs `npm test`, so a failing test blocks the deploy.
-3. Enter `COINGECKO_API_KEY` when Render asks (it is marked `sync: false`, so it never lives in the repository).
-4. After the deploy, open `/api/health` and check that `coingeckoKey` is `true`.
-5. Free services sleep when idle. Open the URL once before a review.
+### Vercel (live deployment)
+
+1. Import this repository into Vercel (Node runtime). `server.js` exports a default HTTP handler compatible with Vercel Node functions.
+2. Add environment variables in Project Settings: `COINGECKO_API_KEY`, `COINGECKO_PLAN` (`demo` or `pro`), and `SOLANA_RPC_URL` (`https://api.mainnet-beta.solana.com`).
+3. After deploy, open `/api/health` and verify `ok: true` and `coingeckoKey: true`.
+
+### Render (alternative via Blueprint)
+
+1. In Render choose New, then Blueprint, and select the repository. `render.yaml` defines the service and runs `npm test` during build.
+2. Enter `COINGECKO_API_KEY` when prompted (marked `sync: false`, never stored in the repository).
 
 ## Screenshots and demo video
+
+Watch the walkthrough video on YouTube: [https://youtu.be/6TNaoQ8WDkk](https://youtu.be/6TNaoQ8WDkk) (also stored locally as `demo_video.mp4`, 1920x1080, 2:30 with burned-in captions).
 
 | File | View |
 | --- | --- |
@@ -216,9 +224,7 @@ A valid wallet with no priced holdings returns `empty: true` with an explanatory
 | [docs/03-slippage-rebalance.png](docs/03-slippage-rebalance.png) | Stress Test & Rebalance Plan |
 | [docs/04-light-mode.png](docs/04-light-mode.png) | Light Report theme |
 
-If the table links do not open yet, the files have not been generated in this copy of the repository: run the script below once before publishing.
-
-`demo_video.mp4` is a 1920x1080 walkthrough of about 2:30 with burned-in captions. Both the screenshots and the video are produced by one reproducible script that drives the app in sample mode:
+Both the screenshots and the video are reproduced by one script that drives the app in sample mode:
 
 ```bash
 npm i --no-save playwright
@@ -234,9 +240,9 @@ npm run demo:record      # needs FFmpeg on PATH for the captions and MP4
 
 ### 2.0.0
 
-* Fixed: the SPL Token program ID in v1 was wrong (it decoded to 33 bytes), which broke live token balance reads. It is now `TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA`, and address validation decodes base58 to exactly 32 bytes.
-* Fixed: `[hidden]` now always hides elements; empty wallets show an informational state; Render builds run `npm test`.
-* New: exit slippage and TWAP model, Token-2022 and authority inspector, risk policy with rebalance plan, SOL-beta and tiers, terminal UI with themes and tabs, three sample wallets, CSV and JSON exports, demo recording script.
+- Fixed: the SPL Token program ID in v1 was wrong (it decoded to 33 bytes), which broke live token balance reads. It is now `TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA`, and address validation decodes base58 to exactly 32 bytes.
+- Fixed: `[hidden]` now always hides elements; empty wallets show an informational state; Render builds run `npm test`; `server.js` exports a default HTTP handler for Vercel Node runtime.
+- New: exit slippage and TWAP model, Token-2022 and authority inspector, risk policy with rebalance plan, SOL-beta and tiers, terminal UI with themes and tabs, three sample wallets, CSV and JSON exports, demo recording script.
 
 ## Disclaimer
 
